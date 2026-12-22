@@ -1,0 +1,47 @@
+@model Artist
+@{
+    ViewBag.Title = Model.Name;
+    var albums = (List<Album>)ViewBag.Albums;
+}
+<a class="back" href="@Url.Action("Index")">Sanatçı kataloğu</a>
+<section class="profile">
+    <img src="@Url.Content(Model.ImagePath)" alt="@Model.Name" />
+    <div>
+        <div class="overline"><i></i><span>@Model.Genre</span></div>
+        <h1>@Model.Name</h1>
+        <p>@Model.Bio</p>
+        <p class="text-muted mt-2">@albums.Count albüm · @albums.Sum(a => a.Songs.Count) şarkı</p>
+    </div>
+</section>
+
+<section class="shelf">
+    <div class="section-head"><h2>Albümler ve şarkılar</h2></div>
+    @if (albums.Count == 0)
+    {
+        <p class="empty">Bu sanatçıya henüz albüm eklenmedi.</p>
+    }
+    @foreach (var album in albums)
+    {
+        var songs = album.Songs.ToList();
+        <article class="release" id="album-@album.Id">
+            <img src="@Url.Content(album.ImagePath)" alt="@album.Title" />
+            <div>
+                <h3>@album.Title <span class="badge @(album.Status == "Yayınlandı" ? "bg-success" : "bg-warning text-dark")">@album.Status</span></h3>
+                <p>@album.ReleaseDate.Value.ToString("d MMMM yyyy") · @album.Publisher</p>
+                @if (songs.Count == 0)
+                {
+                    <p>Şarkı listesi henüz eklenmedi.</p>
+                }
+                @foreach (var s in songs)
+                {
+                    <div class="profile-track"><span>@s.Title</span><span class="duration">@s.Duration</span></div>
+                }
+            </div>
+        </article>
+    }
+</section>
+
+<section class="shelf">
+    <div class="section-head"><h2>Etkinlik programı</h2></div>
+    @Html.Partial("_EventList", (List<Event>)ViewBag.Events)
+</section>

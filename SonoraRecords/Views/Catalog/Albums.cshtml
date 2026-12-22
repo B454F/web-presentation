@@ -1,0 +1,4 @@
+@model List<Album>
+@{ ViewBag.Title = "Albümler"; }
+<div class="page-head"><h1>Albümler</h1></div>
+@Html.Partial("_AlbumGrid", Model)

@@ -1,0 +1,28 @@
+@model List<Event>
+@{
+    ViewBag.Title = "Etkinlik takvimi";
+    var past = (List<Event>)ViewBag.Past;
+}
+<div class="page-head">
+    <h1>Etkinlik takvimi</h1>
+    @using (Html.BeginForm("Events", "Catalog", FormMethod.Get, new { @class = "d-flex gap-2" }))
+    {
+        <input class="form-control" type="search" name="q" value="@ViewBag.Q" placeholder="Etkinlik, mekân veya sanatçı" />
+        @Html.DropDownList("sort", new SelectList(new[] {
+            new { Value = "", Text = "Tarihe göre" },
+            new { Value = "price", Text = "Fiyat (artan)" },
+            new { Value = "price_desc", Text = "Fiyat (azalan)" } }, "Value", "Text", ViewBag.Sort), new { @class = "form-select" })
+        <button class="btn ink">Listele</button>
+    }
+</div>
+<section>
+    <h2>Yaklaşan etkinlikler</h2>
+    @Html.Partial("_EventList", Model)
+</section>
+@if (past.Count > 0)
+{
+    <section class="shelf">
+        <h2>Geçmiş etkinlikler</h2>
+        @Html.Partial("_EventList", past)
+    </section>
+}

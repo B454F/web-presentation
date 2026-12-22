@@ -1,0 +1,54 @@
+@model Event
+@{ ViewBag.Title = Model.Id == 0 ? "Etkinlik ekle" : "Etkinlik düzenle"; }
+<a class="back" href="@Url.Action("Index")">Etkinlikler</a>
+@using (Html.BeginForm(Model.Id == 0 ? "Create" : "Edit", "Events", FormMethod.Post, new { @class = "editor", enctype = "multipart/form-data" }))
+{
+    <h1>@ViewBag.Title</h1>
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    @Html.ValidationSummary(false, "Lütfen aşağıdaki hataları düzeltin:", new { @class = "text-danger" })
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Title, new { @class = "form-label fw-semibold" })
+        @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.ArtistId, new { @class = "form-label fw-semibold" })
+        @Html.DropDownListFor(m => m.ArtistId, (SelectList)ViewBag.Artists, "Sanatçı seçin", new { @class = "form-select" })
+        @Html.ValidationMessageFor(m => m.ArtistId, "", new { @class = "text-danger" })
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(m => m.StartsAt, new { @class = "form-label fw-semibold" })
+            @Html.TextBoxFor(m => m.StartsAt, "{0:yyyy-MM-ddTHH:mm}", new { @class = "form-control", type = "datetime-local" })
+            @Html.ValidationMessageFor(m => m.StartsAt, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-3 mb-3">
+            @Html.LabelFor(m => m.Capacity, new { @class = "form-label fw-semibold" })
+            @Html.TextBoxFor(m => m.Capacity, new { @class = "form-control", type = "number" })
+            @Html.ValidationMessageFor(m => m.Capacity, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-3 mb-3">
+            @Html.LabelFor(m => m.TicketPrice, new { @class = "form-label fw-semibold" })
+            @Html.TextBoxFor(m => m.TicketPrice, "{0:0.##}", new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.TicketPrice, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Venue, new { @class = "form-label fw-semibold" })
+        @Html.TextBoxFor(m => m.Venue, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Venue, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Organizer, new { @class = "form-label fw-semibold" })
+        @Html.TextBoxFor(m => m.Organizer, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Organizer, "", new { @class = "text-danger" })
+    </div>
+    @Html.Partial("_ImageField", Model.ImagePath ?? "")
+
+    <div class="form-actions">
+        <button type="submit" class="btn ink">Kaydet</button>
+        @Html.ActionLink("Vazgeç", "Index", null, new { @class = "btn ghost" })
+    </div>
+}

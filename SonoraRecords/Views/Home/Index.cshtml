@@ -1,0 +1,48 @@
+@model HomeModel
+@{ ViewBag.Title = "Keşfet"; }
+
+<section class="release-feature">
+    <div class="feature-copy">
+        <p class="feature-label">Son yayın</p>
+        @if (Model.LatestAlbum != null)
+        {
+            var artist = Model.LatestAlbum.Artist;
+            <h1>@Model.LatestAlbum.Title</h1>
+            <p class="feature-byline">@artist.Name · @artist.Genre</p>
+            <p class="release-meta">@Model.LatestAlbum.Songs.Count parça · @Model.LatestAlbum.ReleaseDate.Value.ToString("d MMMM yyyy")</p>
+            <a class="btn feature-link" href="@Url.Action("Artist", "Catalog", new { id = artist.Id })#album-@Model.LatestAlbum.Id">Albümü incele</a>
+        }
+        else
+        {
+            <h1>Sonora Records</h1>
+            <a class="btn feature-link" href="@Url.Action("Index", "Catalog")">Kataloğu keşfet</a>
+        }
+    </div>
+    @if (Model.LatestAlbum != null)
+    {
+        <div class="feature-art">
+            <div class="record-sleeve"><img src="@Url.Content(Model.LatestAlbum.ImagePath)" alt="" /></div>
+        </div>
+    }
+</section>
+
+<section class="shelf">
+    <div class="section-head"><h2>Sanatçılar</h2><a href="@Url.Action("Index", "Catalog")">Tüm sanatçılar</a></div>
+    @Html.Partial("_ArtistGrid", Model.Artists)
+</section>
+
+<div class="row g-5">
+    <section class="shelf col-lg-6">
+        <div class="section-head"><h2>Şarkı seçkisi</h2><a href="@Url.Action("Songs", "Catalog")">Tüm şarkılar</a></div>
+        @Html.Partial("_SongList", Model.Songs)
+    </section>
+    <section class="shelf col-lg-6">
+        <div class="section-head"><h2>Sahnede</h2><a href="@Url.Action("Events", "Catalog")">Etkinlik takvimi</a></div>
+        @Html.Partial("_EventList", Model.Events)
+    </section>
+</div>
+
+<section class="shelf">
+    <div class="section-head"><h2>Albümler</h2><a href="@Url.Action("Albums", "Catalog")">Tüm albümler</a></div>
+    @Html.Partial("_AlbumGrid", Model.Albums)
+</section>

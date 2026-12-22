@@ -1,0 +1,54 @@
+@model List<Event>
+@{
+    ViewBag.Title = "Sepetim";
+    var quantities = (Dictionary<int, int>)ViewBag.Quantities;
+}
+<div class="page-head"><h1>Sepetim</h1></div>
+@if (Model.Count == 0)
+{
+    <p class="empty">Sepetiniz boş. @Html.ActionLink("Etkinliklere göz atın", "Events", "Catalog")</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped manage">
+            <thead><tr><th>Etkinlik</th><th>Tarih</th><th>Fiyat</th><th>Adet</th><th>Tutar</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var e in Model)
+                {
+                    <tr>
+                        <td><strong>@e.Title</strong><br /><small class="text-muted">@e.Artist.Name · @e.Venue</small></td>
+                        <td>@e.StartsAt.Value.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@e.TicketPrice.ToString("N0") TL</td>
+                        <td>
+                            @quantities[e.Id]
+                            @using (Html.BeginForm("Add", "Cart", new { eventId = e.Id }, FormMethod.Post, new { @class = "d-inline" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-sm btn-outline-dark">+</button>
+                            }
+                        </td>
+                        <td>@((e.TicketPrice * quantities[e.Id]).ToString("N0")) TL</td>
+                        <td>
+                            @using (Html.BeginForm("Remove", "Cart", new { eventId = e.Id }, FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-sm btn-outline-danger">Kaldır</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    using (Html.BeginForm("Checkout", "Cart", FormMethod.Post, new { @class = "editor" }))
+    {
+        @Html.AntiForgeryToken()
+        <p class="fs-5">Toplam: <strong>@(((decimal)ViewBag.Total).ToString("N0")) TL</strong></p>
+        <div class="mb-3">
+            <label class="form-label fw-semibold" for="note">Not (isteğe bağlı)</label>
+            <textarea class="form-control" name="note" id="note" rows="2" maxlength="200"></textarea>
+        </div>
+        <button type="submit" class="btn ink">Siparişi tamamla</button>
+    }
+}

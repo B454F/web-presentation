@@ -1,0 +1,4 @@
+@model List<Song>
+@{ ViewBag.Title = "Şarkılar"; }
+<div class="page-head"><h1>Şarkılar</h1></div>
+@Html.Partial("_SongList", Model)

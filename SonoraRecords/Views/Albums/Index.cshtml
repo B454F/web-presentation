@@ -1,0 +1,42 @@
+@model List<Album>
+@{ ViewBag.Title = "Albüm yönetimi"; }
+<a class="back" href="@Url.Action("Dashboard", "Orders")">Yönetim paneli</a>
+<div class="page-head compact">
+    <h1>Albümler</h1>
+    @Html.ActionLink("Albüm ekle", "Create", null, new { @class = "btn ink" })
+</div>
+<div class="btn-group mb-2">
+    @Html.ActionLink("Tümü", "Index", null, new { @class = "btn btn-sm " + (ViewBag.Status == null ? "btn-dark" : "btn-outline-dark") })
+    @Html.ActionLink("Yayınlandı", "Index", new { status = "Yayınlandı" }, new { @class = "btn btn-sm " + (ViewBag.Status == "Yayınlandı" ? "btn-dark" : "btn-outline-dark") })
+    @Html.ActionLink("Hazırlanıyor", "Index", new { status = "Hazırlanıyor" }, new { @class = "btn btn-sm " + (ViewBag.Status == "Hazırlanıyor" ? "btn-dark" : "btn-outline-dark") })
+</div>
+@if (Model.Count == 0)
+{
+    <p class="empty">Bu listede kayıt yok.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped manage">
+            <thead>
+                <tr><th>Albüm</th><th>Sanatçı</th><th>Yayın tarihi</th><th>Durum</th><th>Şarkı</th><th>İşlemler</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td><img class="thumb" src="@Url.Content(a.ImagePath)" alt="" /><strong>@a.Title</strong></td>
+                        <td>@a.Artist.Name</td>
+                        <td>@a.ReleaseDate.Value.ToString("dd.MM.yyyy")</td>
+                        <td><span class="badge @(a.Status == "Yayınlandı" ? "bg-success" : "bg-warning text-dark")">@a.Status</span></td>
+                        <td>@Html.ActionLink(a.Songs.Count.ToString(), "Index", "Songs", new { albumId = a.Id }, null)</td>
+                        <td class="actions">
+                            @Html.ActionLink("Düzenle", "Edit", new { id = a.Id }, new { @class = "btn btn-sm btn-outline-dark" })
+                            @Html.ActionLink("Sil", "Delete", new { id = a.Id }, new { @class = "btn btn-sm btn-outline-danger" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

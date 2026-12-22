@@ -1,0 +1,44 @@
+@model Album
+@{ ViewBag.Title = Model.Id == 0 ? "Albüm ekle" : "Albüm düzenle"; }
+<a class="back" href="@Url.Action("Index")">Albümler</a>
+@using (Html.BeginForm(Model.Id == 0 ? "Create" : "Edit", "Albums", FormMethod.Post, new { @class = "editor", enctype = "multipart/form-data" }))
+{
+    <h1>@ViewBag.Title</h1>
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    @Html.ValidationSummary(false, "Lütfen aşağıdaki hataları düzeltin:", new { @class = "text-danger" })
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Title, new { @class = "form-label fw-semibold" })
+        @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.ArtistId, new { @class = "form-label fw-semibold" })
+        @Html.DropDownListFor(m => m.ArtistId, (SelectList)ViewBag.Artists, "Sanatçı seçin", new { @class = "form-select" })
+        @Html.ValidationMessageFor(m => m.ArtistId, "", new { @class = "text-danger" })
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(m => m.ReleaseDate, new { @class = "form-label fw-semibold" })
+            @Html.TextBoxFor(m => m.ReleaseDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+            @Html.ValidationMessageFor(m => m.ReleaseDate, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(m => m.Status, new { @class = "form-label fw-semibold" })
+            @Html.DropDownListFor(m => m.Status, new SelectList(new[] { "Hazırlanıyor", "Yayınlandı" }), "Durum seçin", new { @class = "form-select" })
+            @Html.ValidationMessageFor(m => m.Status, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Publisher, new { @class = "form-label fw-semibold" })
+        @Html.TextBoxFor(m => m.Publisher, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Publisher, "", new { @class = "text-danger" })
+    </div>
+    @Html.Partial("_ImageField", Model.ImagePath ?? "")
+
+    <div class="form-actions">
+        <button type="submit" class="btn ink">Kaydet</button>
+        @Html.ActionLink("Vazgeç", "Index", null, new { @class = "btn ghost" })
+    </div>
+}

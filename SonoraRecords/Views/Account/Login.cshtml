@@ -1,0 +1,25 @@
+@model AdminLoginModel
+@{ ViewBag.Title = "Yönetici girişi"; }
+<section class="team-entry">
+    <img src="~/Content/images/hero.jpg" alt="" />
+    <div class="team-content">
+        <h1>Yönetici girişi</h1>
+        @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Username, new { @class = "form-label fw-semibold" })
+                @Html.TextBoxFor(m => m.Username, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+            </div>
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Password, new { @class = "form-label fw-semibold" })
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+            <button type="submit" class="btn ink w-100">Giriş yap</button>
+        }
+        <p class="small mt-3 mb-0">@Html.ActionLink("Üye girişine dön", "SignIn", "CustomerAccount")</p>
+    </div>
+</section>

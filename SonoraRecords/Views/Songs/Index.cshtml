@@ -1,0 +1,42 @@
+@model List<Song>
+@{ ViewBag.Title = "Şarkı yönetimi"; }
+<a class="back" href="@Url.Action("Dashboard", "Orders")">Yönetim paneli</a>
+<div class="page-head compact">
+    <h1>Şarkılar</h1>
+    @Html.ActionLink("Şarkı ekle", "Create", null, new { @class = "btn ink" })
+</div>
+@using (Html.BeginForm("Index", "Songs", FormMethod.Get, new { @class = "d-flex gap-2 mb-2" }))
+{
+    @Html.DropDownList("albumId", (SelectList)ViewBag.Albums, "Tüm albümler", new { @class = "form-select w-auto" })
+    <button class="btn btn-sm btn-outline-dark">Filtrele</button>
+}
+@if (Model.Count == 0)
+{
+    <p class="empty">Bu listede kayıt yok.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped manage">
+            <thead>
+                <tr><th>Şarkı</th><th>Albüm</th><th>Süre</th><th>Vitrin</th><th>İşlemler</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td><strong>@s.Title</strong></td>
+                        <td>@s.Album.Title</td>
+                        <td class="duration">@s.Duration</td>
+                        <td>@(s.IsHit ? "Hit" : "-")</td>
+                        <td class="actions">
+                            @Html.ActionLink("Düzenle", "Edit", new { id = s.Id }, new { @class = "btn btn-sm btn-outline-dark" })
+                            @Html.ActionLink("Sil", "Delete", new { id = s.Id }, new { @class = "btn btn-sm btn-outline-danger" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="text-muted">Toplam süre: @(Model.Sum(s => s.DurationSeconds) / 60) dakika</p>
+}

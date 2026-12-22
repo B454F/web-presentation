@@ -1,0 +1,21 @@
+@model List<Album>
+@if (Model.Count == 0)
+{
+    <p class="empty">Henüz albüm eklenmedi.</p>
+}
+<div class="row g-3">
+    @foreach (var a in Model)
+    {
+        <div class="col-6 col-md-3">
+            <a class="tile album-tile" href="@Url.Action("Artist", "Catalog", new { id = a.ArtistId })#album-@a.Id">
+                <div class="tile-img"><img src="@Url.Content(a.ImagePath)" alt="@a.Title" /></div>
+                <h3>@a.Title</h3>
+                <p>@a.Artist.Name · @a.ReleaseDate.Value.Year</p>
+                @if (a.Status != "Yayınlandı")
+                {
+                    <span class="badge bg-warning text-dark">@a.Status</span>
+                }
+            </a>
+        </div>
+    }
+</div>

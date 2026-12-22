@@ -1,0 +1,6 @@
+@{ ViewBag.Title = "Sipariş alındı"; }
+<div class="editor text-center">
+    <h1>Siparişiniz alındı</h1>
+    <p>Biletleriniz yönetici onayından sonra kesinleşecek. Durumu Biletlerim sayfasından takip edebilirsiniz.</p>
+    @Html.ActionLink("Biletlerim", "MyOrders", null, new { @class = "btn ink" })
+</div>

@@ -1,0 +1,26 @@
+@model LoginModel
+@{ ViewBag.Title = "Giriş"; }
+<section class="team-entry">
+    <img src="~/Content/images/hero.jpg" alt="" />
+    <div class="team-content">
+        <h1>Üye girişi</h1>
+        @using (Html.BeginForm("SignIn", "CustomerAccount", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Email, new { @class = "form-label fw-semibold" })
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+            </div>
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Password, new { @class = "form-label fw-semibold" })
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+            <button type="submit" class="btn ink w-100">Giriş yap</button>
+        }
+        <p class="small mt-3 mb-1">Hesabınız yok mu? @Html.ActionLink("Kayıt olun", "SignUp")</p>
+        <p class="small mb-0">@Html.ActionLink("Yönetici girişi", "Login", "Account")</p>
+    </div>
+</section>

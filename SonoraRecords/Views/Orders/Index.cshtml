@@ -1,0 +1,46 @@
+@model List<OrderViewModel>
+@{ ViewBag.Title = "Bilet siparişleri"; }
+<a class="back" href="@Url.Action("Dashboard")">Yönetim paneli</a>
+<div class="page-head compact"><h1>Bilet siparişleri</h1></div>
+<div class="btn-group mb-2 flex-wrap">
+    @Html.ActionLink("Tümü", "Index", null, new { @class = "btn btn-sm " + (ViewBag.Filter == null ? "btn-dark" : "btn-outline-dark") })
+    @foreach (var s in SonoraRecords.Controllers.OrdersController.Statuses)
+    {
+        @Html.ActionLink(s, "Index", new { filter = s }, new { @class = "btn btn-sm " + (ViewBag.Filter == s ? "btn-dark" : "btn-outline-dark") })
+    }
+</div>
+@if (Model.Count == 0)
+{
+    <p class="empty">Bu listede sipariş yok.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped manage">
+            <thead><tr><th>#</th><th>Üye</th><th>Etkinlik</th><th>Adet</th><th>Tutar</th><th>Not</th><th>Tarih</th><th>Durum</th></tr></thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.OrderId</td>
+                        <td>@item.CustomerName</td>
+                        <td>@item.EventTitle<br /><small class="text-muted">@item.EventDate.ToString("dd.MM.yyyy")</small></td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Total.ToString("N0") TL</td>
+                        <td>@item.Note</td>
+                        <td>@item.OrderDate.ToString("dd.MM.yyyy")</td>
+                        <td>
+                            @using (Html.BeginForm("UpdateStatus", "Orders", FormMethod.Post, new { @class = "d-flex gap-1" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                @Html.Hidden("orderId", item.OrderId)
+                                @Html.DropDownList("status", new SelectList(SonoraRecords.Controllers.OrdersController.Statuses, item.Status), new { @class = "form-select form-select-sm" })
+                                <button class="btn btn-sm btn-dark">Kaydet</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

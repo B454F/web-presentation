@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# NuGet paketleri (Visual Studio kendisi indirir)
+packages/
+
+# Yerel veritabanı dosyaları (Database/SonoraDB.sql ile oluşturulur)
+*.mdf
+*.ldf
+
+# Siteden yüklenen görseller
+SonoraRecords/Content/images/uploads/*
+!SonoraRecords/Content/images/uploads/.gitkeep

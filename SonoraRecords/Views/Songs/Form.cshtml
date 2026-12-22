@@ -1,0 +1,36 @@
+@model Song
+@{ ViewBag.Title = Model.Id == 0 ? "Şarkı ekle" : "Şarkı düzenle"; }
+<a class="back" href="@Url.Action("Index")">Şarkılar</a>
+@using (Html.BeginForm(Model.Id == 0 ? "Create" : "Edit", "Songs", FormMethod.Post, new { @class = "editor" }))
+{
+    <h1>@ViewBag.Title</h1>
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    @Html.ValidationSummary(false, "Lütfen aşağıdaki hataları düzeltin:", new { @class = "text-danger" })
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Title, new { @class = "form-label fw-semibold" })
+        @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.AlbumId, new { @class = "form-label fw-semibold" })
+        @Html.DropDownListFor(m => m.AlbumId, (SelectList)ViewBag.Albums, "Albüm seçin", new { @class = "form-select" })
+        @Html.ValidationMessageFor(m => m.AlbumId, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.DurationSeconds, new { @class = "form-label fw-semibold" })
+        @Html.TextBoxFor(m => m.DurationSeconds, new { @class = "form-control", type = "number" })
+        <small class="text-muted" id="duration-text"></small>
+        @Html.ValidationMessageFor(m => m.DurationSeconds, "", new { @class = "text-danger" })
+    </div>
+    <div class="form-check mb-3">
+        @Html.CheckBoxFor(m => m.IsHit, new { @class = "form-check-input" })
+        @Html.LabelFor(m => m.IsHit, new { @class = "form-check-label" })
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn ink">Kaydet</button>
+        @Html.ActionLink("Vazgeç", "Index", null, new { @class = "btn ghost" })
+    </div>
+}

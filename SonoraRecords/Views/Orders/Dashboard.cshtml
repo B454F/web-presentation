@@ -1,0 +1,71 @@
+@model OrderStatsViewModel
+@{
+    ViewBag.Title = "Yönetim paneli";
+    var upcoming = (List<Album>)ViewBag.UpcomingAlbums;
+}
+<div class="page-head">
+    <h1>Yönetim paneli</h1>
+    <a href="@Url.Action("Index", "Home")">Kataloğu görüntüle</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card text-center h-100"><div class="card-body"><div class="fs-2 fw-bold">@ViewBag.ArtistCount</div><a href="@Url.Action("Index", "Artists")">Sanatçılar</a></div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center h-100"><div class="card-body"><div class="fs-2 fw-bold">@ViewBag.AlbumCount</div><a href="@Url.Action("Index", "Albums")">Albümler</a></div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center h-100"><div class="card-body"><div class="fs-2 fw-bold">@ViewBag.SongCount</div><a href="@Url.Action("Index", "Songs")">Şarkılar</a></div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center h-100"><div class="card-body"><div class="fs-2 fw-bold">@ViewBag.EventCount</div><a href="@Url.Action("Index", "Events")">Etkinlikler</a></div></div>
+    </div>
+</div>
+
+<h2 class="h3">Bilet siparişleri</h2>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-2">
+        <div class="card text-center h-100"><div class="card-body"><div class="fs-2 fw-bold">@Model.TotalOrders</div><a href="@Url.Action("Index")">Toplam</a></div></div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card text-center h-100 border-warning"><div class="card-body"><div class="fs-2 fw-bold">@Model.Waiting</div><a href="@Url.Action("Index", new { filter = "Beklemede" })">Beklemede</a></div></div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card text-center h-100 border-success"><div class="card-body"><div class="fs-2 fw-bold">@Model.Approved</div><a href="@Url.Action("Index", new { filter = "Onaylandı" })">Onaylandı</a></div></div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card text-center h-100 border-danger"><div class="card-body"><div class="fs-2 fw-bold">@Model.Rejected</div><a href="@Url.Action("Index", new { filter = "Reddedildi" })">Reddedildi</a></div></div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card text-center h-100"><div class="card-body"><div class="fs-2 fw-bold">@Model.Cancelled</div><a href="@Url.Action("Index", new { filter = "İptal edildi" })">İptal edildi</a></div></div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card text-center h-100 bg-light"><div class="card-body"><div class="fs-4 fw-bold">@Model.Income.ToString("N0") TL</div><span>Onaylı satış</span></div></div>
+    </div>
+</div>
+
+<h2 class="h3">Yayın takvimi</h2>
+@if (upcoming.Count == 0)
+{
+    <p class="empty">Hazırlanan albüm yok.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead><tr><th>Albüm</th><th>Sanatçı</th><th>Planlanan yayın</th><th>Kalan gün</th></tr></thead>
+            <tbody>
+                @foreach (var a in upcoming)
+                {
+                    <tr>
+                        <td>@a.Title</td>
+                        <td>@a.Artist.Name</td>
+                        <td>@a.ReleaseDate.Value.ToString("dd.MM.yyyy")</td>
+                        <td>@((a.ReleaseDate.Value - DateTime.Today).Days)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

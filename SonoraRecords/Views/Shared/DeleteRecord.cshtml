@@ -1,0 +1,13 @@
+@{ ViewBag.Title = "Silme onayı"; }
+<div class="editor login">
+    <h1>Kaydı sil</h1>
+    <div class="alert alert-danger"><strong>@ViewBag.Name</strong> kaydı silinecek. Bu işlem geri alınamaz.</div>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Evet, sil</button>
+            @Html.ActionLink("Vazgeç", "Index", null, new { @class = "btn ghost" })
+        </div>
+    }
+</div>

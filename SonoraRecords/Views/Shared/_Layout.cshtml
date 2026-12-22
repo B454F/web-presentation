@@ -1,0 +1,69 @@
+@{
+    string controller = ViewContext.RouteData.Values["controller"].ToString();
+    string action = ViewContext.RouteData.Values["action"].ToString();
+    var cart = Session["Cart"] as List<int>;
+    int cartCount = cart == null ? 0 : cart.Count;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title · Sonora Records</title>
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/Content/Site.css" />
+</head>
+<body>
+    <header class="mast">
+        <nav class="navbar navbar-expand-lg container">
+            <a class="wordmark" href="@Url.Action("Index", "Home")"><i class="vinyl"></i><span>sonora<small>RECORDS</small></span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="menu">
+                <div class="main-links">
+                    <a href="@Url.Action("Index", "Home")" class="@(controller == "Home" && action == "Index" ? "current" : "")">Keşfet</a>
+                    <a href="@Url.Action("Index", "Catalog")" class="@(controller == "Catalog" && (action == "Index" || action == "Artist") ? "current" : "")">Sanatçılar</a>
+                    <a href="@Url.Action("Albums", "Catalog")" class="@(action == "Albums" ? "current" : "")">Albümler</a>
+                    <a href="@Url.Action("Songs", "Catalog")" class="@(action == "Songs" ? "current" : "")">Şarkılar</a>
+                    <a href="@Url.Action("Events", "Catalog")" class="@(controller == "Catalog" && action == "Events" ? "current" : "")">Etkinlikler</a>
+                </div>
+                <div class="account-links">
+                    @if (Session["AdminID"] != null)
+                    {
+                        <a class="admin-link" href="@Url.Action("Dashboard", "Orders")"><i class="grid-icon"></i>Yönetim paneli</a>
+                        <span class="text-muted small">@Session["AdminName"]</span>
+                        <a class="small" href="@Url.Action("Logout", "Account")">Çıkış</a>
+                    }
+                    else if (Session["CustomerID"] != null)
+                    {
+                        <a class="small" href="@Url.Action("Index", "Cart")">Sepetim (@cartCount)</a>
+                        <a class="admin-link" href="@Url.Action("MyOrders", "Cart")"><i class="grid-icon"></i>Biletlerim</a>
+                        <span class="text-muted small">@Session["CustomerName"]</span>
+                        <a class="small" href="@Url.Action("Logout", "Account")">Çıkış</a>
+                    }
+                    else
+                    {
+                        <a class="small" href="@Url.Action("SignUp", "CustomerAccount")">Kayıt ol</a>
+                        <a class="admin-link" href="@Url.Action("SignIn", "CustomerAccount")"><i class="grid-icon"></i>Giriş yap</a>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mt-3">@TempData["Message"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show mt-3">@TempData["Error"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+        }
+        @RenderBody()
+    </main>
+    <footer>
+        <div class="container footer-inner"><strong>sonora <span>records</span></strong><span>© @DateTime.Now.Year Sonora Records</span></div>
+    </footer>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+    <script src="~/Scripts/site.js"></script>
+</body>
+</html>

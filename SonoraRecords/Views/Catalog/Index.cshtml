@@ -1,0 +1,12 @@
+@model List<Artist>
+@{ ViewBag.Title = "Sanatçılar"; }
+<div class="page-head">
+    <h1>Sanatçılar</h1>
+    @using (Html.BeginForm("Index", "Catalog", FormMethod.Get, new { @class = "d-flex gap-2", id = "artist-search" }))
+    {
+        <input class="form-control" type="search" name="q" id="search" value="@ViewBag.Q" placeholder="Sanatçı adı ara" />
+        @Html.DropDownList("genre", (SelectList)ViewBag.Genres, "Tüm türler", new { @class = "form-select" })
+        <button class="btn ink">Ara</button>
+    }
+</div>
+@Html.Partial("_ArtistGrid", Model)

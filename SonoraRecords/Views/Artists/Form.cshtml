@@ -1,0 +1,36 @@
+@model Artist
+@{ ViewBag.Title = Model.Id == 0 ? "Sanatçı ekle" : "Sanatçı düzenle"; }
+<a class="back" href="@Url.Action("Index")">Sanatçılar</a>
+@using (Html.BeginForm(Model.Id == 0 ? "Create" : "Edit", "Artists", FormMethod.Post, new { @class = "editor", enctype = "multipart/form-data" }))
+{
+    <h1>@ViewBag.Title</h1>
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    @Html.ValidationSummary(false, "Lütfen aşağıdaki hataları düzeltin:", new { @class = "text-danger" })
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Name, new { @class = "form-label fw-semibold" })
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Genre, new { @class = "form-label fw-semibold" })
+        @Html.TextBoxFor(m => m.Genre, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Genre, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Bio, new { @class = "form-label fw-semibold" })
+        @Html.TextAreaFor(m => m.Bio, new { @class = "form-control", rows = 4 })
+        @Html.ValidationMessageFor(m => m.Bio, "", new { @class = "text-danger" })
+    </div>
+    <div class="form-check mb-3">
+        @Html.CheckBoxFor(m => m.Featured, new { @class = "form-check-input" })
+        @Html.LabelFor(m => m.Featured, new { @class = "form-check-label" })
+    </div>
+    @Html.Partial("_ImageField", Model.ImagePath ?? "")
+
+    <div class="form-actions">
+        <button type="submit" class="btn ink">Kaydet</button>
+        @Html.ActionLink("Vazgeç", "Index", null, new { @class = "btn ghost" })
+    </div>
+}
